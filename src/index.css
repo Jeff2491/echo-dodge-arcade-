@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 180 100% 50%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 180 100% 50%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 180 100% 50%;
+
+    --primary: 120 100% 55%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 300 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 10% 12%;
+    --muted-foreground: 180 30% 40%;
+
+    --accent: 180 100% 50%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 60% 20%;
+    --input: 240 10% 15%;
+    --ring: 120 100% 55%;
+
+    --radius: 0px;
+
+    --neon-yellow: 54 100% 50%;
+    --neon-pink: 300 100% 50%;
+    --neon-cyan: 180 100% 50%;
+    --neon-green: 120 100% 55%;
+
+    --sidebar-background: 240 10% 6%;
+    --sidebar-foreground: 180 100% 50%;
+    --sidebar-primary: 120 100% 55%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 180 100% 50%;
+    --sidebar-border: 180 60% 20%;
+    --sidebar-ring: 120 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  .text-shadow-neon-green {
+    text-shadow: 0 0 10px hsl(120 100% 55%), 0 0 20px hsl(120 100% 55%), 0 0 40px hsl(120 100% 55% / 0.5);
+  }
+
+  .text-shadow-neon-cyan {
+    text-shadow: 0 0 10px hsl(180 100% 50%), 0 0 20px hsl(180 100% 50%), 0 0 40px hsl(180 100% 50% / 0.5);
+  }
+
+  .text-shadow-neon-pink {
+    text-shadow: 0 0 10px hsl(300 100% 50%), 0 0 20px hsl(300 100% 50%), 0 0 40px hsl(300 100% 50% / 0.5);
+  }
+
+  .text-shadow-neon-yellow {
+    text-shadow: 0 0 10px hsl(54 100% 50%), 0 0 20px hsl(54 100% 50%), 0 0 40px hsl(54 100% 50% / 0.5);
+  }
+
+  .box-shadow-neon-green {
+    box-shadow: 0 0 10px hsl(120 100% 55%), 0 0 20px hsl(120 100% 55% / 0.5), inset 0 0 10px hsl(120 100% 55% / 0.2);
+  }
+
+  .box-shadow-neon-cyan {
+    box-shadow: 0 0 8px hsl(180 100% 50%), 0 0 16px hsl(180 100% 50% / 0.4);
+  }
+
+  .box-shadow-neon-pink {
+    box-shadow: 0 0 8px hsl(300 100% 50%), 0 0 16px hsl(300 100% 50% / 0.4);
+  }
+
+  .box-shadow-neon-yellow {
+    box-shadow: 0 0 8px hsl(54 100% 50%), 0 0 16px hsl(54 100% 50% / 0.4);
+  }
+
+  .play-breathing-glow {
+    animation: play-breathing 3s ease-in-out infinite;
+  }
+
+  @keyframes play-breathing {
+    0%, 100% {
+      box-shadow: 0 0 8px hsl(120 100% 55% / 0.5), 0 0 16px hsl(120 100% 55% / 0.25), inset 0 0 6px hsl(120 100% 55% / 0.1);
+      text-shadow: 0 0 6px hsl(120 100% 55% / 0.5), 0 0 12px hsl(120 100% 55% / 0.25);
+    }
+    50% {
+      box-shadow: 0 0 14px hsl(120 100% 55% / 0.7), 0 0 28px hsl(120 100% 55% / 0.35), inset 0 0 10px hsl(120 100% 55% / 0.15);
+      text-shadow: 0 0 10px hsl(120 100% 55% / 0.7), 0 0 20px hsl(120 100% 55% / 0.35);
+    }
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.08) 2px,
+      hsl(0 0% 0% / 0.08) 4px
+    );
+    pointer-events: none;
+  }
+
+  .move-to-start-pulse {
+    animation: move-to-start-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes move-to-start-pulse {
+    0%, 100% {
+      opacity: 0.4;
+      text-shadow: 0 0 8px hsl(300 100% 50% / 0.6), 0 0 16px hsl(300 100% 50% / 0.3);
+    }
+    50% {
+      opacity: 1;
+      text-shadow: 0 0 16px hsl(300 100% 50% / 0.9), 0 0 32px hsl(300 100% 50% / 0.6), 0 0 48px hsl(300 100% 50% / 0.3);
+    }
+  }
+}
